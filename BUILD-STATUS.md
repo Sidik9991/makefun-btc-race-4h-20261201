@@ -133,3 +133,25 @@ Changes made because of UJI:
 - Git identity Sidik9991. No keypair/secret in the repo (staged list
   checked before commit).
 - Submit: NOT done by this session (parent session bundles + submits).
+
+## Submit (2026-12-01 ~17:3x WIB, watch run 17:06 WIB)
+
+- Repo: https://github.com/Sidik9991/makefun-btc-race-4h-20261201,
+  commit 80d2a5088b3153c5d39c79e53958a515fb4981b8 (ls-remote == HEAD
+  verified; About: homepage = bounty page, topics incl. makefun).
+- Quota before submit: can_submit true, 0 entries made, no fee.
+- Bundle: transcripts.tar.gz sha256
+  ca787e1c96a22fff8f8e0902067f530a494ca79d9ec73a54584da8300438376b
+  (4 Muse app sessions; 4 usage rows attached via --muse-usage;
+  --prompt-origin scheduled, --prompt-via instruksi james 2026-11-29
+  09:06 WIB sapu bersih; --provider meta --effort default --mcp none).
+- Submission id: **01a23124-694f-7011-b710-be96bbada7b2**
+- Claim code: **AF-5R6VG-1Z6XD-4F0FY-PQJHV**
+- Server status after submit (API-verified): stage **submitted**,
+  17 checks (15 pass, 0 fail, 2 skip), error null, disqualified null.
+  Skips: sponsor_self_entry (house comp, n/a); dev_profitable (dev
+  grade still queued — grading running behind, check again in later
+  runs; dev gate expected PASS on grade-local +$8.57 / 129 trades).
+- Dev grade pending: re-check next watch runs; entry races only if
+  latest dev grade ends > $0. Race window 2 Des 17:15–21:15 WIB.
+  Submissions used: 1.
