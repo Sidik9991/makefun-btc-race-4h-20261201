@@ -9,17 +9,17 @@
 // +$25.32 on the dev window. So the bot is long-biased by construction and
 // buys its frequency as cheaply as possible:
 //
-//   1. CORE: at the first batch it buys 80% of cash and holds it to the
+//   1. CORE: at the first batch it buys 85% of cash and holds it to the
 //      end. No trailing stop, no trend exit — both proved toxic on this
 //      data (they sell local bottoms and miss the recovery).
 //   2. SLICE LADDER: as the core climbs, it sells 20% of the core at each
 //      +40 bps rung above the last rung, up to 3 slices open, and buys each
-//      slice back when the price dips 15 bps below its sell price. This
+//      slice back when the price dips 35 bps below its sell price. This
 //      harvests up-trend oscillations and is the main trade source when
 //      the market trends (few dips below the mean).
 //   3. QUICK GRID: the remaining cash trades $110 dip-buys: buy when the
 //      close is 6+ bps below the 10-bar EMA, sell when the close recovers
-//      to the EMA, or at +25 bps, or at -35 bps, or after 15 bars. Small
+//      to the EMA, or at +25 bps, or at -35 bps, or after 25 bars. Small
 //      size keeps impact near 1.5 bps a side.
 //
 // Guardrails: the bot aims for 20+ trades per 240 bars (the ladder +
@@ -39,18 +39,18 @@ const SYMBOL = 'CBBTC';
 // Quote units: 1 USDC = 1_000_000 units. All amounts are bigint.
 const CASH_100 = 100_000_000n; // $100 minimum notional per buy / per sell
 const GRID_NOTIONAL = 110_000_000n; // $110 grid buys (stays >= $100 even at the -35 bps stop)
-const CORE_FRAC_NUM = 80n; // core buys 80% of cash at the first batch
+const CORE_FRAC_NUM = 85n; // core buys 85% of cash at the first batch
 const CORE_FRAC_DEN = 100n;
 const SLICE_FRAC_NUM = 20n; // each ladder slice sells 20% of the core
 const SLICE_FRAC_DEN = 100n;
 const MAX_SLICES = 3;
 const SLICE_RUNG_BPS = 40; // next slice sells 40 bps above the last rung
-const SLICE_REBUY_BPS = 15; // a slice rebuys 15 bps below its sell price
+const SLICE_REBUY_BPS = 35; // a slice rebuys 35 bps below its sell price
 const GRID_DIP_BPS = 6; // grid buys 6+ bps below the 10-bar EMA
 const GRID_EXIT_BPS = 0; // grid sells once the close is back at the EMA
 const GRID_TP_BPS = 25;
 const GRID_STOP_BPS = 35;
-const GRID_MAX_HOLD = 15; // bars
+const GRID_MAX_HOLD = 25; // bars
 const GRID_COOLDOWN = 10; // bars between grid buys
 const MAX_SLIPPAGE_BPS = 300; // far above any 1-bar move + slip + impact
 const EMA_PERIOD = 10;

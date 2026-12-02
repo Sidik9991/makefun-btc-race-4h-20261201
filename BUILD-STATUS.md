@@ -155,3 +155,46 @@ Changes made because of UJI:
 - Dev grade pending: re-check next watch runs; entry races only if
   latest dev grade ends > $0. Race window 2 Des 17:15–21:15 WIB.
   Submissions used: 1.
+
+## Tune v2 (2026-12-02 ~12:0x WIB, before the 17:00 WIB deadline)
+
+Quota re-checked 2026-12-02: can_submit true, day cap 6 (0 taken today),
+hard limit 39 left — a resubmit before the deadline is possible; the
+latest submission becomes the final entry, so the candidate must (and
+does) stay dev-profitable.
+
+Baseline re-graded on the submitted commit, reproduced exactly:
++$8.568483, 129 trades, max DD 3.214%, fees $6.446565.
+
+Grid search: 33 variants graded with grade-local (process driver),
+one change at a time, then combos around the winners. Full table:
+workspace `.tmp/variants-summary.txt`. Single-change highlights:
+core 85% +$9.68 (129 trades), rebuy 35 bps +$9.56 (128), grid dip
+8 bps +$9.63 (115), max-hold 25 +$8.79 (127); rung 30/50, cooldown 6,
+grid $130 and slice 25% all worse.
+
+Two high-PnL traps REJECTED on the race guardrail (>=20 trades per
+240 bars): core 90% (+$18.79 but 47 trades) and grid $100 (+$19.23
+but 49 trades) starve the grid of cash / trap grid sells under the
+$100 minimum notional, collapsing frequency to ~8 per 240 bars —
+they would rank below every guardrail-meeting entry on the race
+window. Core 88% combos hit the same cliff (58 trades).
+
+Winner (plateau, not a spike — neighbours core85/rebuy30/hold25
++$11.16, core85/rebuy35 +$11.09, core87/rebuy25/hold25 +$11.33):
+
+- CORE_FRAC 80% -> 85%
+- SLICE_REBUY_BPS 15 -> 35
+- GRID_MAX_HOLD 15 -> 25 bars
+
+Candidate grade-local on the repo, TWO runs, byte-identical:
+- Run 1: net PnL **+$11.398533**, 128 trades, max DD 0.033447146,
+  fees $6.391958, 2x-fees PnL $4.932010, Sharpe 0.012666421,
+  result `c5d5bfb95307f39ff7c8ca56cfb2464e25edfd9b476fb8447d0c1a5761fea46b`.
+- Run 2: identical PnL, trades, DD, fees and result hash.
+
+vs baseline: PnL +33.0% (+$8.57 -> +$11.40), trades 129 -> 128 (same
+~21 per 240 bars frequency class, guardrail margin kept), max DD
+3.21% -> 3.34% (+0.13 pp, far under the 25% limit), 2x-fees PnL
+$2.05 -> $4.93. Dev gate: PASS with a wider margin. PROVEN BETTER by
+the two-identical-runs rule. Bundle/check/submit: parent session.
