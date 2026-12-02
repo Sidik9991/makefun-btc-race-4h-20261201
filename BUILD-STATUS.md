@@ -198,3 +198,5 @@ vs baseline: PnL +33.0% (+$8.57 -> +$11.40), trades 129 -> 128 (same
 3.21% -> 3.34% (+0.13 pp, far under the 25% limit), 2x-fees PnL
 $2.05 -> $4.93. Dev gate: PASS with a wider margin. PROVEN BETTER by
 the two-identical-runs rule. Bundle/check/submit: parent session.
+
+- Submit v2 (2026-12-02 ~12:05 WIB, sesi utama): id 01a23523-cca6-72bb-a1a2-91b65bc00b78, claim AF-79DBQ-VKNS3-GV4PD-VWM76, commit 552660c, check 15 pass / 0 fail / 6 skip, stage submitted terverifikasi via API (error/disqualified kosong). Entry final untuk race 17:15-21:15 WIB hari ini.
